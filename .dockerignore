@@ -1,0 +1,9 @@
+.git
+.idea
+.env
+secrets.properties
+donnees
+target
+frontend/node
+frontend/node_modules
+src/main/resources/static

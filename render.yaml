@@ -1,0 +1,24 @@
+# Mise en ligne sur Render (offre gratuite). La base PostgreSQL est chez Neon.
+# Les valeurs "sync: false" sont demandées par Render et ne sont jamais écrites ici.
+services:
+  - type: web
+    name: stagetrack
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/accueil
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "5"
